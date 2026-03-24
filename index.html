@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malo Husson — Portfolio de Recrutement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════
+       DESIGN SYSTEM — LIGHT THEME / ENSAM STYLE
+       ══════════════════════════════════════════ */
+    :root {
+      --purple:       #5c1f82;
+      --purple-soft:  #7a3aa8;
+      --purple-pale:  #f3edf8;
+      --gold:         #c8921a;
+      --gold-light:   #f0b429;
+      --gold-pale:    #fdf6e3;
+      --bg:           #f9f8fc;
+      --surface:      #ffffff;
+      --surface2:     #f3edf8;
+      --border:       #e8dff2;
+      --text:         #1a1125;
+      --text2:        #4a3860;
+      --muted:        #8b7aa8;
+      --shadow:       0 2px 16px rgba(92,31,130,.08);
+      --shadow-hover: 0 8px 32px rgba(92,31,130,.16);
+      --radius:       14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .9rem 3.5rem;
+    }
+    .nav-brand { display: flex; align-items: center; gap: .75rem; }
+    .nav-brand .logo-pill {
+      background: var(--purple); color: #fff;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: .28rem .75rem; border-radius: 999px;
+    }
+    .nav-brand .name { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500;
+      color: var(--text2); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      align-items: center;
+      gap: 4rem;
+      padding: 7rem 3.5rem 4rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--purple-pale);
+      border: 1px solid rgba(92,31,130,.2);
+      border-radius: 999px;
+      padding: .3rem 1rem;
+      font-size: .75rem; font-weight: 600;
+      color: var(--purple);
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+    .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); animation: blink 2.4s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 800; line-height: 1.06;
+      color: var(--text); margin-bottom: 1.4rem;
+    }
+    h1 .accent { color: var(--purple); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: var(--text2); line-height: 1.75;
+      max-width: 500px; margin-bottom: .5rem;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+
+    .hero-meta {
+      font-size: .85rem; color: var(--muted);
+      margin-bottom: 2.2rem;
+      display: flex; flex-wrap: wrap; gap: .4rem .8rem;
+    }
+
+    .hero-ctas { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .72rem 1.5rem; border-radius: 9px;
+      font-family: 'Outfit', sans-serif;
+      font-size: .88rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: all .22s; border: none;
+    }
+    .btn-primary { background: var(--purple); color: #fff; }
+    .btn-primary:hover { background: var(--purple-soft); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(92,31,130,.3); }
+    .btn-outline {
+      background: transparent; color: var(--purple);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--purple); background: var(--purple-pale); }
+    .btn-sm { padding: .5rem 1.1rem; font-size: .8rem; border-radius: 7px; }
+
+    .pdf-links { display: flex; gap: .7rem; flex-wrap: wrap; }
+    .pdf-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .8rem; color: var(--purple); font-weight: 500;
+      text-decoration: none;
+      background: var(--purple-pale);
+      border: 1px solid rgba(92,31,130,.2);
+      border-radius: 7px; padding: .38rem .85rem;
+      transition: all .2s;
+    }
+    .pdf-link:hover { background: var(--purple); color: #fff; }
+    .pdf-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    /* HERO RIGHT — carte profil */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .profile-img-wrap {
+      width: 130px; height: 130px;
+      border-radius: 50%; overflow: hidden;
+      margin: 0 auto 1.2rem;
+      border: 3px solid var(--purple);
+      box-shadow: 0 0 0 5px var(--purple-pale);
+    }
+    .profile-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .profile-card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .2rem; color: var(--text); }
+    .profile-card .profile-sub { font-size: .82rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.5; }
+    .profile-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .6rem; margin-bottom: 1.2rem;
+    }
+    .stat {
+      background: var(--bg); border-radius: 10px;
+      padding: .7rem .5rem; font-size: .78rem;
+      color: var(--text2); line-height: 1.4;
+    }
+    .stat strong { display: block; font-size: .95rem; color: var(--text); font-weight: 700; }
+    .profile-card-links { display: flex; flex-direction: column; gap: .5rem; }
+
+    /* ── SECTIONS ── */
+    .section-wrap { max-width: 1140px; margin: 0 auto; padding: 5rem 3.5rem; }
+    .section-header { margin-bottom: 2.8rem; }
+    .section-label {
+      font-size: .72rem; font-weight: 700;
+      color: var(--purple); letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    h2.section-title {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--text); line-height: 1.15;
+      margin-bottom: .6rem;
+    }
+    h2.section-title em { font-style: normal; color: var(--purple); }
+    .section-sub { font-size: .92rem; color: var(--muted); max-width: 560px; }
+    hr.sep { border: none; border-top: 1px solid var(--border); max-width: 1140px; margin: 0 auto; }
+
+    /* ── MISSIONS ── */
+    .missions-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .mission-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: box-shadow .22s, border-color .22s;
+    }
+    .mission-card:hover { box-shadow: var(--shadow-hover); border-color: rgba(92,31,130,.25); }
+
+    .mc-header {
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      align-items: center;
+      cursor: pointer;
+    }
+    .mc-img {
+      height: 140px; overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    .mc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .mc-img img.logo { object-fit: contain; padding: 1.2rem; background: #fff; }
+    .mission-card:hover .mc-img img { transform: scale(1.04); }
+    .mc-img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--purple-pale), var(--surface2));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .4rem; font-size: 2rem; color: var(--muted);
+    }
+    .mc-img-placeholder small {
+      font-size: .62rem; color: var(--muted); text-align: center;
+      padding: 0 .5rem; line-height: 1.4;
+    }
+
+    .mc-info { padding: 1.2rem 1.5rem; display: flex; flex-direction: column; gap: .35rem; }
+    .mc-top { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+    .badge {
+      font-size: .67rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; padding: .22rem .65rem; border-radius: 999px;
+    }
+    .badge-contrat   { background: rgba(200,146,26,.12); color: #a86800; border: 1px solid rgba(200,146,26,.3); }
+    .badge-tech      { background: rgba(92,31,130,.1);   color: var(--purple); border: 1px solid rgba(92,31,130,.25); }
+    .badge-exec      { background: rgba(37,99,235,.08);  color: #1d4ed8; border: 1px solid rgba(37,99,235,.2); }
+    .badge-projet    { background: rgba(5,150,105,.08);  color: #065f46; border: 1px solid rgba(5,150,105,.2); }
+    .badge-benevole  { background: rgba(234,88,12,.08);  color: #9a3412; border: 1px solid rgba(234,88,12,.2); }
+
+    .mc-date { font-size: .78rem; color: var(--muted); }
+    .mc-company { font-size: .82rem; color: var(--purple-soft); font-weight: 500; }
+    .mc-title { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .mc-teaser { font-size: .84rem; color: var(--text2); line-height: 1.55; }
+    .mc-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
+    .mc-tag {
+      font-size: .7rem; padding: .18rem .6rem; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+    }
+
+    .mc-toggle {
+      padding: 1.2rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    }
+    .mc-toggle-btn { font-size: .78rem; color: var(--purple); font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .mc-chevron { display: inline-block; transition: transform .28s; font-size: 1rem; color: var(--muted); }
+    .mission-card.open .mc-chevron { transform: rotate(180deg); }
+
+    .mc-body { display: none; border-top: 1px solid var(--border); padding: 1.8rem; }
+    .mission-card.open .mc-body { display: block; }
+
+    .mc-body-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+    .mc-section-title {
+      font-size: .7rem; font-weight: 700; color: var(--purple);
+      text-transform: uppercase; letter-spacing: .1em;
+      margin-bottom: .6rem; margin-top: 1.1rem;
+    }
+    .mc-section-title:first-child { margin-top: 0; }
+    .mc-body p, .mc-body li { font-size: .88rem; color: var(--text2); line-height: 1.7; }
+    .mc-body strong { color: var(--text); font-weight: 600; }
+    .mc-body ul { list-style: none; padding: 0; }
+    .mc-body ul li { padding: .18rem 0; display: flex; gap: .4rem; }
+    .mc-body ul li::before { content: '·'; color: var(--purple); font-weight: 700; }
+
+    .skills-3col { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 1rem; }
+    .skills-col-title {
+      font-size: .68rem; font-weight: 700; color: var(--purple);
+      text-transform: uppercase; letter-spacing: .1em;
+      border-bottom: 2px solid var(--purple-pale);
+      padding-bottom: .3rem; margin-bottom: .6rem;
+    }
+
+    .mc-pdf-row {
+      margin-top: 1.5rem; padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: .7rem; align-items: center;
+    }
+    .mc-pdf-label { font-size: .78rem; color: var(--muted); font-weight: 500; }
+
+    .mc-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .6rem; margin-top: .6rem; }
+    .mc-gallery img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .mc-gallery .img-placeholder {
+      height: 110px; border-radius: 8px; border: 1.5px dashed var(--border);
+      background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .3rem; font-size: .65rem; color: var(--muted); text-align: center; padding: .5rem;
+    }
+
+    /* ── VALORISATION TABLE ── */
+    .val-tabs { display: flex; gap: .5rem; margin-bottom: 1.8rem; flex-wrap: wrap; }
+    .val-tab {
+      font-size: .8rem; font-weight: 600; padding: .45rem 1.1rem;
+      border-radius: 8px; border: 1.5px solid var(--border);
+      cursor: pointer; background: var(--surface);
+      color: var(--text2); transition: all .2s;
+    }
+    .val-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .val-panel { display: none; }
+    .val-panel.active { display: block; }
+
+    .val-table {
+      width: 100%; border-collapse: collapse;
+      font-size: .84rem; background: var(--surface);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .val-table th {
+      background: var(--purple); color: #fff;
+      padding: .85rem 1.1rem; text-align: left;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+    }
+    .val-table td {
+      padding: .9rem 1.1rem; border-bottom: 1px solid var(--border);
+      color: var(--text2); vertical-align: top; line-height: 1.6;
+    }
+    .val-table tr:last-child td { border-bottom: none; }
+    .val-table tr:hover td { background: var(--bg); }
+    .val-table td:first-child { color: var(--text); font-weight: 600; }
+
+    /* ── COMPÉTENCES ── */
+    .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
+    .comp-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow); transition: box-shadow .2s, border-color .2s;
+    }
+    .comp-card:hover { box-shadow: var(--shadow-hover); border-color: rgba(92,31,130,.25); }
+    .comp-card-title {
+      font-size: .9rem; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: .5rem; margin-bottom: 1.1rem;
+    }
+    .comp-card-title .ico {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--purple-pale);
+      display: flex; align-items: center; justify-content: center; font-size: .95rem;
+    }
+    .skill-row { margin-bottom: .55rem; }
+    .skill-label-row {
+      display: flex; justify-content: space-between;
+      font-size: .8rem; color: var(--text2); margin-bottom: .28rem;
+    }
+    .skill-label-row span:last-child { color: var(--muted); font-size: .75rem; }
+    .skill-bar { height: 5px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--purple-soft)); border-radius: 99px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag { font-size: .75rem; padding: .25rem .7rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--text2); font-weight: 500; }
+
+    /* ── FRESQUE ── */
+    .fresque-img-wrap {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      margin-bottom: 2rem; cursor: pointer;
+    }
+    .fresque-img-wrap img { width: 100%; display: block; }
+    .fresque-img-placeholder {
+      height: 280px; background: var(--surface2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .6rem; color: var(--muted); font-size: .9rem;
+    }
+    .fresque-overlay {
+      position: absolute; inset: 0; background: rgba(92,31,130,.0);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .25s;
+    }
+    .fresque-img-wrap:hover .fresque-overlay { background: rgba(92,31,130,.35); }
+    .fresque-overlay span {
+      background: rgba(255,255,255,.95); color: var(--purple);
+      font-size: .82rem; font-weight: 700; padding: .5rem 1.1rem;
+      border-radius: 8px; opacity: 0; transition: opacity .25s;
+    }
+    .fresque-img-wrap:hover .fresque-overlay span { opacity: 1; }
+    .fresque-pdf-row { display: flex; gap: .7rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+    .fresque-timeline { position: relative; padding-left: 2rem; }
+    .fresque-timeline::before {
+      content: ''; position: absolute; left: 4px; top: 8px; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--purple), rgba(92,31,130,.1));
+    }
+    .ft-year { position: relative; margin-bottom: 2.4rem; }
+    .ft-year::before {
+      content: ''; position: absolute; left: -1.77rem; top: .35rem;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--purple); border: 2.5px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--purple-pale);
+    }
+    .ft-year h3 { font-size: .95rem; font-weight: 700; color: var(--purple); margin-bottom: .45rem; }
+    .ft-year p { font-size: .85rem; color: var(--text2); margin-bottom: .65rem; line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .chip { font-size: .75rem; padding: .25rem .75rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text2); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .contact-left { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.4rem; box-shadow: var(--shadow);
+    }
+    .ci-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--purple-pale); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .ci-text { display: flex; flex-direction: column; }
+    .ci-label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .ci-value { font-size: .9rem; font-weight: 600; color: var(--text); }
+    .ci-value a { color: var(--purple); text-decoration: none; }
+    .ci-value a:hover { text-decoration: underline; }
+
+    .contact-right { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+    .contact-right h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+    .contact-right p { font-size: .88rem; color: var(--text2); line-height: 1.75; margin-bottom: .8rem; }
+    .contact-right strong { color: var(--text); }
+
+    /* ── LIGHTBOX ── */
+    #lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,.85); align-items: center; justify-content: center; }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; }
+    #lightbox-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 2.5rem; color: #fff; cursor: pointer; font-weight: 300; line-height: 1; }
+
+    /* ── FOOTER ── */
+    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border); font-size: .8rem; color: var(--muted); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: .8rem 1.4rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 5.5rem 1.5rem 3rem; }
+      .section-wrap { padding: 3rem 1.5rem; }
+      .mc-header { grid-template-columns: 110px 1fr auto; }
+      .mc-img { height: 110px; }
+      .mc-body-grid { grid-template-columns: 1fr; }
+      .skills-3col { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .comp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand">
+    <span class="logo-pill">ENSAM</span>
+    <span class="name">Malo Husson</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#missions">Missions</a></li>
+    <li><a href="#valorisation">Valorisation</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#fresque">Fresque</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="fade-in">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Arts et Métiers · Bachelor de Technologie · Bordeaux-Talence
+    </div>
+    <h1>Malo<br><span class="accent">Husson</span></h1>
+    <p class="hero-desc">
+      Étudiant en 3ème année de <strong>Bachelor de Technologie à l'ENSAM</strong>,
+      en contrat de professionnalisation au <strong>CEA CESTA</strong>.
+      Candidat à la formation ingénieur <strong>Génie Mécanique — Procédés Avancés de Fabrication</strong>.
+    </p>
+    <div class="hero-meta">
+      <span>📍 Talence (33) — Bordeaux</span>
+      <span>🎂 20 ans</span>
+      <span>🚗 Permis B</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#missions" class="btn btn-primary">Découvrir mes missions</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+    <div class="pdf-links">
+      <a href="pdf/cv.pdf" download class="pdf-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/><path d="M5 9h6M5 12h4"/></svg>
+        Curriculum Vitæ
+      </a>
+      <a href="pdf/lettre-motivation.pdf" download class="pdf-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/><path d="M5 9h6M5 12h4"/></svg>
+        Lettre de motivation
+      </a>
+    </div>
+  </div>
+
+  <div class="fade-in" style="animation-delay:.15s">
+    <div class="profile-card">
+      <div class="profile-img-wrap">
+        <img src="images/profile.png" alt="Malo Husson" />
+      </div>
+      <h2>Malo Husson-Mucher</h2>
+      <p class="profile-sub">20 ans · ENSAM Bordeaux-Talence<br>Contrat Pro CEA CESTA · Candidature PGE<br><strong style="color:var(--purple)">Génie Mécanique — Procédés Avancés de Fabrication</strong></p>
+      <div class="profile-stats">
+        <div class="stat"><strong>Bac STI2D</strong>Mention TB · 2023</div>
+        <div class="stat"><strong>CEA CESTA</strong>Contrat pro · 1 an</div>
+        <div class="stat"><strong>VP BDE</strong>Bachelor A&M</div>
+        <div class="stat"><strong>BNSSA</strong>Sauveteur aquatique</div>
+      </div>
+      <div class="profile-card-links">
+        <a href="pdf/cv.pdf" download class="btn btn-primary btn-sm">⬇ Télécharger le CV</a>
+        <a href="pdf/lettre-motivation.pdf" download class="btn btn-outline btn-sm">⬇ Lettre de motivation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MISSIONS ══ -->
+<hr class="sep" />
+<section class="section-wrap fade-in" id="missions">
+  <div class="section-header">
+    <p class="section-label">Expériences clés</p>
+    <h2 class="section-title">Mes <em>Missions</em></h2>
+    <p class="section-sub">Cliquez sur une carte pour afficher le détail complet, puis accédez à la fiche PDF pour aller plus loin.</p>
+  </div>
+
+  <div class="missions-list">
+
+    <!-- ─ CEA CESTA ─ -->
+    <div class="mission-card" id="mc-cea">
+      <div class="mc-header" onclick="toggleMission('mc-cea')">
+        <div class="mc-img">
+          <img class="logo" src="images/CEA.png" alt="CEA CESTA" />
+        </div>
+        <div class="mc-info">
+          <div class="mc-top">
+            <span class="badge badge-contrat">Contrat Pro</span>
+            <span class="mc-date">2025–2026 · 1 an</span>
+          </div>
+          <p class="mc-company">CEA CESTA — Le Barp (33)</p>
+          <h3 class="mc-title">Avant-projet de développement d'outillage spécialisé de montage</h3>
+          <p class="mc-teaser">Assistant ingénieur — avant-projet de conception d'un système d'assemblage précis pour des pièces sensibles. Gestion de projet autonome au sein d'un organisme de recherche national.</p>
+          <div class="mc-tags">
+            <span class="mc-tag">Gestion de projet</span><span class="mc-tag">CAO</span>
+            <span class="mc-tag">CATIA V5</span><span class="mc-tag">Autonomie</span>
+          </div>
+        </div>
+        <div class="mc-toggle">
+          <span class="mc-toggle-btn">Voir le détail</span>
+          <span class="mc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-body-grid">
+          <div>
+            <p class="mc-section-title">Objectifs</p>
+            <p>Développer un avant-projet d'outillage spécialisé de montage dans le cadre du contrat de professionnalisation. Conception d'un système d'assemblage précis pour des pièces sensibles.</p>
+            <p class="mc-section-title">Activités</p>
+            <ul>
+              <li>Conception d'outillages spécialisés</li>
+              <li>Réalisation de plans d'ensemble et gammes</li>
+              <li>Gestion de projet et planification</li>
+              <li>Collaboration avec différents services</li>
+            </ul>
+            <p class="mc-section-title">Fait marquant</p>
+            <p>Travail avec un haut niveau d'autonomie au sein d'une institution nationale majeure dans le domaine de la recherche scientifique et technique.</p>
+          </div>
+          <div>
+            <p class="mc-section-title">Ce que j'ai aimé</p>
+            <p>Piloter un projet avec de vraies responsabilités dans un environnement de recherche d'excellence, et relever des défis techniques concrets liés à l'innovation industrielle.</p>
+            <div class="skills-3col">
+              <div>
+                <p class="skills-col-title">Savoirs</p>
+                <ul><li>Conception mécanique</li><li>Normes industrielles</li><li>Gestion de projet</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-faire</p>
+                <ul><li>CATIA V5 / SolidWorks</li><li>Plans d'ensemble</li><li>Gammes d'usinage</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-être</p>
+                <ul><li>Autonomie</li><li>Responsabilité</li><li>Rigueur</li></ul>
+              </div>
+            </div>
+            <p class="mc-section-title" style="margin-top:1.2rem">Photos</p>
+            <div class="mc-gallery">
+              <img src="images/cea-1.jpg" alt="CEA photo 1" onerror="this.outerHTML='<div class=\'img-placeholder\'>📷<br>images/cea-1.jpg</div>'" />
+              <img src="images/cea-2.jpg" alt="CEA photo 2" onerror="this.outerHTML='<div class=\'img-placeholder\'>📷<br>images/cea-2.jpg</div>'" />
+            </div>
+          </div>
+        </div>
+        <div class="mc-pdf-row">
+          <span class="mc-pdf-label">Documents :</span>
+          <a href="pdf/mission-cea.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche mission CEA (PDF)
+          </a>
+          <a href="pdf/rapport-stage-cea.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Rapport de stage CEA (PDF)
+          </a>
+          <a href="pdf/appreciation-cea.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche d'appréciation CEA (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Lescuyer ─ -->
+    <div class="mission-card" id="mc-lescuyer">
+      <div class="mc-header" onclick="toggleMission('mc-lescuyer')">
+        <div class="mc-img">
+          <img class="logo" src="images/Lescuyer.png" alt="Lescuyer Villeneuve" />
+        </div>
+        <div class="mc-info">
+          <div class="mc-top">
+            <span class="badge badge-tech">Stage Technicien</span>
+            <span class="mc-date">2025 · 3 mois</span>
+          </div>
+          <p class="mc-company">Lescuyer Villeneuve — Tours (37)</p>
+          <h3 class="mc-title">Adaptation de système · Fabrication & Installation client</h3>
+          <p class="mc-teaser">Travail en bureau d'études sur un projet complet : conception CAO, fabrication en atelier et installation chez le client. Maîtrise du cycle conception → réalisation → livraison.</p>
+          <div class="mc-tags">
+            <span class="mc-tag">Bureau d'études</span><span class="mc-tag">CATIA V5</span>
+            <span class="mc-tag">Gammes d'usinage</span><span class="mc-tag">Plans d'ensemble</span>
+          </div>
+        </div>
+        <div class="mc-toggle">
+          <span class="mc-toggle-btn">Voir le détail</span>
+          <span class="mc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-body-grid">
+          <div>
+            <p class="mc-section-title">Objectifs</p>
+            <p>Réaliser un projet d'adaptation d'un système existant : conception, fabrication en atelier et installation finale chez le client.</p>
+            <p class="mc-section-title">Activités</p>
+            <ul>
+              <li>Modélisation 3D sur CATIA V5</li>
+              <li>Rédaction de gammes d'usinage</li>
+              <li>Réalisation de plans d'ensemble</li>
+              <li>Déplacement et installation chez le client</li>
+            </ul>
+            <p class="mc-section-title">Résultats</p>
+            <p>Maîtrise complète du cycle conception → fabrication → installation. Développement fort de l'autonomie en bureau d'études industriel.</p>
+          </div>
+          <div>
+            <div class="skills-3col">
+              <div>
+                <p class="skills-col-title">Savoirs</p>
+                <ul><li>Conception système</li><li>Lecture plans</li><li>Procédés d'usinage</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-faire</p>
+                <ul><li>CAO / CATIA V5</li><li>Gammes d'usinage</li><li>Plans d'ensemble</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-être</p>
+                <ul><li>Autonomie</li><li>Communication client</li><li>Rigueur technique</li></ul>
+              </div>
+            </div>
+            <p class="mc-section-title" style="margin-top:1.2rem">Photos</p>
+            <div class="mc-gallery">
+              <img src="images/lescuyer-1.jpg" alt="Lescuyer photo 1" onerror="this.outerHTML='<div class=\'img-placeholder\'>📷<br>images/lescuyer-1.jpg</div>'" />
+              <img src="images/lescuyer-2.jpg" alt="Lescuyer photo 2" onerror="this.outerHTML='<div class=\'img-placeholder\'>📷<br>images/lescuyer-2.jpg</div>'" />
+            </div>
+          </div>
+        </div>
+        <div class="mc-pdf-row">
+          <span class="mc-pdf-label">Documents :</span>
+          <a href="pdf/mission-lescuyer.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche mission Lescuyer (PDF)
+          </a>
+          <a href="pdf/rapport-stage-lescuyer.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Rapport de stage Lescuyer (PDF)
+          </a>
+          <a href="pdf/appreciation-lescuyer.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche d'appréciation Lescuyer (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ SKF ─ -->
+    <div class="mission-card" id="mc-skf">
+      <div class="mc-header" onclick="toggleMission('mc-skf')">
+        <div class="mc-img">
+          <img class="logo" src="images/SKF.png" alt="SKF" />
+        </div>
+        <div class="mc-info">
+          <div class="mc-top">
+            <span class="badge badge-exec">Stage Exécutant</span>
+            <span class="mc-date">2024 · 1 mois</span>
+          </div>
+          <p class="mc-company">SKF (Svenska KullagerFabriken) — Saint-Cyr-sur-Loire (37)</p>
+          <h3 class="mc-title">Production de roulements à billes — Ouvrier ligne de fabrication</h3>
+          <p class="mc-teaser">Intégration d'une chaîne de production industrielle. Vérification visuelle, montage à la presse de cages, emballage, réglage machines. Appréciation tuteur : <strong>95/100 — Excellent</strong>.</p>
+          <div class="mc-tags">
+            <span class="mc-tag">Production industrielle</span><span class="mc-tag">Roulements</span>
+            <span class="mc-tag">Qualité</span><span class="mc-tag">95/100 — Excellent</span>
+          </div>
+        </div>
+        <div class="mc-toggle">
+          <span class="mc-toggle-btn">Voir le détail</span>
+          <span class="mc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-body-grid">
+          <div>
+            <p class="mc-section-title">Mission</p>
+            <p>Assurer la production d'une ligne de fabrication de roulements à billes. Activités permanentes : vérification visuelle, remise en marche machines, montage à la presse des cages. Activités ponctuelles : emballage, mise de la graisse, réglage machines.</p>
+            <p class="mc-section-title">Fait marquant</p>
+            <p>Découverte de l'importance des protocoles de sécurité des employés dans un environnement industriel à grande cadence de production.</p>
+            <p class="mc-section-title">Appréciation tuteur</p>
+            <p style="font-style:italic;background:var(--purple-pale);padding:.8rem;border-radius:8px;border-left:3px solid var(--purple)">
+              « Malo s'est parfaitement su s'adapter et accomplir les différentes tâches qui lui ont été confiées. Bon élément. Stage très satisfaisant. »<br>
+              <strong style="font-style:normal">Note globale : 95/100 — Excellent</strong>
+            </p>
+          </div>
+          <div>
+            <div class="skills-3col">
+              <div>
+                <p class="skills-col-title">Savoirs</p>
+                <ul><li>Roulements à billes</li><li>Ligne de production</li><li>Sécurité industrielle</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-faire</p>
+                <ul><li>Montage roulement</li><li>Utilisation machines</li><li>Contrôle qualité</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-être</p>
+                <ul><li>Travail d'équipe</li><li>Adaptation</li><li>Intégration équipe</li></ul>
+              </div>
+            </div>
+            <p class="mc-section-title" style="margin-top:1.2rem">Photos</p>
+            <div class="mc-gallery">
+              <img src="images/skf-cages.jpg" alt="Cages à billes SKF" />
+              <img src="images/skf-machine.jpg" alt="Machine assemblage SKF" />
+            </div>
+          </div>
+        </div>
+        <div class="mc-pdf-row">
+          <span class="mc-pdf-label">Documents :</span>
+          <a href="pdf/mission-skf.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche mission SKF (PDF)
+          </a>
+          <a href="pdf/rapport-stage-skf.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Rapport de stage SKF (PDF)
+          </a>
+          <a href="pdf/appreciation-stage-1a.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche d'appréciation 1A (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ MERI ─ -->
+    <div class="mission-card" id="mc-meri">
+      <div class="mc-header" onclick="toggleMission('mc-meri')">
+        <div class="mc-img">
+          <img class="logo" src="images/Logo bachelor.jpg" alt="Projet MERI — Bachelor ENSAM" />
+        </div>
+        <div class="mc-info">
+          <div class="mc-top">
+            <span class="badge badge-projet">Projet Académique</span>
+            <span class="mc-date">2024 · 1 an · 4h/semaine</span>
+          </div>
+          <p class="mc-company">ENSAM Bordeaux-Talence — WP5000</p>
+          <h3 class="mc-title">MERI — Convoyeur rebut de la chaîne de production de bougies</h3>
+          <p class="mc-teaser">Conception et réalisation du WP5000 au sein d'une chaîne de production automatisée à échelle réduite. Collaboration inter-promotions, supervision par les 2ème années.</p>
+          <div class="mc-tags">
+            <span class="mc-tag">CATIA V5</span><span class="mc-tag">SolidWorks</span>
+            <span class="mc-tag">Tournage</span><span class="mc-tag">Fraisage</span><span class="mc-tag">Pliage</span>
+          </div>
+        </div>
+        <div class="mc-toggle">
+          <span class="mc-toggle-btn">Voir le détail</span>
+          <span class="mc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-body-grid">
+          <div>
+            <p class="mc-section-title">Contexte</p>
+            <p>La MERI est une chaîne de montage automatisée à échelle réduite pour fabriquer des bougies, séparée en 12 WorkPackages mobilisant des élèves de toutes les promotions.</p>
+            <p class="mc-section-title">Mon rôle — WP5000</p>
+            <p>Assurer le transport rebut des bougies défectueuses. Responsabilité complète de la conception et de la réalisation du convoyeur rebut, supervisé par les 2ème années.</p>
+            <p class="mc-section-title">Ce que j'ai aimé</p>
+            <p>L'expérience de travailler dans un grand projet multi-acteurs avec les défis de coordination inter-promotions.</p>
+          </div>
+          <div>
+            <div class="skills-3col">
+              <div>
+                <p class="skills-col-title">Savoirs</p>
+                <ul><li>Conception mécanique</li><li>Réalisation pièces</li><li>Organisation projet</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-faire</p>
+                <ul><li>CATIA / SolidWorks</li><li>Tournage / Fraisage</li><li>Présentation jalon</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-être</p>
+                <ul><li>Collaboration inter-promo</li><li>Gestion du stress</li><li>Organisation stricte</li></ul>
+              </div>
+            </div>
+            <p class="mc-section-title" style="margin-top:1.2rem">Photos</p>
+            <div class="mc-gallery">
+              <img src="images/meri-wp5000.jpg" alt="WP5000 Convoyeur rebut" />
+              <img src="images/meri-dessus.jpg" alt="Vue de dessus maquette MERI" />
+            </div>
+          </div>
+        </div>
+        <div class="mc-pdf-row">
+          <span class="mc-pdf-label">Documents :</span>
+          <a href="pdf/mission-meri.pdf" download class="pdf-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+            Fiche mission MERI (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ BDE ─ -->
+    <div class="mission-card" id="mc-bde">
+      <div class="mc-header" onclick="toggleMission('mc-bde')">
+        <div class="mc-img">
+          <img src="images/bde.jpg" alt="BDE BAM" onerror="this.parentElement.innerHTML='<div class=\'mc-img-placeholder\'>🎓<small>Ajoutez<br>images/bde.jpg</small></div>'" />
+        </div>
+        <div class="mc-info">
+          <div class="mc-top">
+            <span class="badge badge-benevole">Bénévolat</span>
+            <span class="mc-date">2024 · En cours</span>
+          </div>
+          <p class="mc-company">BDE BAM — ENSAM Bordeaux-Talence</p>
+          <h3 class="mc-title">Vice-Président — Bachelor Arts et Métiers</h3>
+          <p class="mc-teaser">Organisation du voyage d'études 2025, WEI, BBQ campus, courses d'orientation. Gestion budgétaire et juridique d'une association étudiante de 60+ membres.</p>
+          <div class="mc-tags">
+            <span class="mc-tag">Management</span><span class="mc-tag">Événementiel</span>
+            <span class="mc-tag">Budget</span><span class="mc-tag">Leadership</span>
+          </div>
+        </div>
+        <div class="mc-toggle">
+          <span class="mc-toggle-btn">Voir le détail</span>
+          <span class="mc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-body-grid">
+          <div>
+            <p class="mc-section-title">Rôle & Activités</p>
+            <ul>
+              <li>Organisation du voyage d'études 2025</li>
+              <li>Organisation du WEI (Week-end d'intégration)</li>
+              <li>Événements festifs sur le campus (BBQ)</li>
+              <li>Organisation d'une course d'orientation</li>
+              <li>Gestion budgétaire et juridique de l'association</li>
+              <li>Animation de réunions BDE</li>
+            </ul>
+          </div>
+          <div>
+            <div class="skills-3col">
+              <div>
+                <p class="skills-col-title">Savoirs</p>
+                <ul><li>Gestion associative</li><li>Budget & juridique</li><li>Planification</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-faire</p>
+                <ul><li>Manager un groupe</li><li>Organiser événements</li><li>Gérer un planning</li></ul>
+              </div>
+              <div>
+                <p class="skills-col-title">Savoir-être</p>
+                <ul><li>Leadership</li><li>Communication</li><li>Responsabilité</li></ul>
+              </div>
+            </div>
+            <p class="mc-section-title" style="margin-top:1.2rem">Photos</p>
+            <div class="mc-gallery">
+              <img src="images/bde-1.jpg" alt="BDE photo 1" onerror="this.outerHTML='<div class=\'img-placeholder\'>📷<br>images/bde-1.jpg</div>'" />
+              <img src="images/bde-2.jpg" alt="BDE photo 2" onerror="this.outerHTML='<div class=\'img-placeholder\'>📷<br>images/bde-2.jpg</div>'" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ VALORISATION ══ -->
+<hr class="sep" />
+<section class="section-wrap fade-in" id="valorisation">
+  <div class="section-header">
+    <p class="section-label">Savoirs · Savoir-faire · Savoir-être</p>
+    <h2 class="section-title">Tableau de <em>Valorisation</em></h2>
+    <p class="section-sub">Synthèse structurée des compétences développées à chaque étape de mon parcours.</p>
+  </div>
+  <div class="val-tabs">
+    <button class="val-tab active" onclick="switchTab('tab1',this)">Stages industriels</button>
+    <button class="val-tab" onclick="switchTab('tab2',this)">Projets académiques</button>
+    <button class="val-tab" onclick="switchTab('tab3',this)">Engagement & vie étudiante</button>
+  </div>
+  <div class="val-panel active" id="tab1">
+    <table class="val-table">
+      <thead><tr><th>Activité</th><th>Savoir</th><th>Savoir-faire</th><th>Savoir-être</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Stage exécutant SKF<br><small style="color:var(--muted);font-weight:400">2024 · 1 mois</small></td>
+          <td>Roulements à billes · Ligne de production · Sécurité industrielle</td>
+          <td>Montage roulement · Utilisation machines · Contrôle qualité visuel</td>
+          <td>Travail d'équipe · Adaptation au milieu · Intégration équipe</td>
+          <td>Montage à la presse des cages · Réglage machines · Organisation chaîne de production</td>
+        </tr>
+        <tr>
+          <td>Stage technicien Lescuyer<br><small style="color:var(--muted);font-weight:400">2025 · 3 mois</small></td>
+          <td>Conception système · Lecture plans techniques · Procédés fabrication</td>
+          <td>CATIA V5 · Gammes d'usinage · Plans d'ensemble · Installation client</td>
+          <td>Autonomie · Communication client · Rigueur · Initiative</td>
+          <td>Adaptation système complet · Fabrication en atelier · Installation sur site client</td>
+        </tr>
+        <tr>
+          <td>Contrat pro CEA CESTA<br><small style="color:var(--muted);font-weight:400">2025–2026 · 1 an</small></td>
+          <td>Conception d'outillage · Normes industrielles · Gestion de projet</td>
+          <td>CAO avancée · Plans d'ensemble · Gestion de projet autonome</td>
+          <td>Autonomie · Responsabilité · Rigueur · Professionnalisme</td>
+          <td>Avant-projet d'outillage spécialisé · Assemblage pièces sensibles · Collaboration multi-services</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="val-panel" id="tab2">
+    <table class="val-table">
+      <thead><tr><th>Activité</th><th>Savoir</th><th>Savoir-faire</th><th>Savoir-être</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Projet MERI — WP5000<br><small style="color:var(--muted);font-weight:400">2024 · 1 an</small></td>
+          <td>Conception mécanique · Réalisation · Organisation projet</td>
+          <td>CATIA / SolidWorks · Tournage / Fraisage / Pliage · Présentation jalon</td>
+          <td>Collaboration inter-promo · Gestion du stress · Organisation stricte</td>
+          <td>Conception convoyeur rebut · Réalisation pièces atelier · Présentation jalon</td>
+        </tr>
+        <tr>
+          <td>THEMA MECA — Pendule simple<br><small style="color:var(--muted);font-weight:400">2024</small></td>
+          <td>Cinématique · Dynamique · Analyse de systèmes mécaniques</td>
+          <td>Modélisation système · Calculs analytiques · Rapport technique</td>
+          <td>Rigueur · Esprit d'analyse · Travail en binôme</td>
+          <td>Étude cinématique et dynamique d'un pendule simple</td>
+        </tr>
+        <tr>
+          <td>Projet PRESO — Sécurisation vélo/trottinette<br><small style="color:var(--muted);font-weight:400">2025 · Chef de projet</small></td>
+          <td>Conception système · Cahier des charges · Innovation</td>
+          <td>Gestion d'équipe (4 élèves) · CAO · Prototypage</td>
+          <td>Créativité · Leadership · Communication · Responsabilité</td>
+          <td>Initiation et pilotage complet du projet · Conception système de sécurisation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="val-panel" id="tab3">
+    <table class="val-table">
+      <thead><tr><th>Activité</th><th>Savoir</th><th>Savoir-faire</th><th>Savoir-être</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>VP BDE BAM<br><small style="color:var(--muted);font-weight:400">2024 · En cours</small></td>
+          <td>Gestion associative · Budget · Droit associatif</td>
+          <td>Manager un groupe · Organiser événements · Planification · Gérer un budget</td>
+          <td>Leadership · Autonomie · Responsabilité · Communication</td>
+          <td>Voyage d'études 2025 · WEI · BBQ campus · Course d'orientation</td>
+        </tr>
+        <tr>
+          <td>Sauveteur aquatique (BNSSA / PSE1)<br><small style="color:var(--muted);font-weight:400">2024 · 2 mois</small></td>
+          <td>Techniques de sauvetage · Connaissances médicales de base</td>
+          <td>Gestion situation extrême · Premiers secours en équipe</td>
+          <td>Maîtrise de soi · Gestion du stress · Esprit d'équipe · Empathie</td>
+          <td>Sauvetage noyade · Travail avec pompiers / SAMU</td>
+        </tr>
+        <tr>
+          <td>Serveur restauration<br><small style="color:var(--muted);font-weight:400">Job étudiant</small></td>
+          <td>Service · Hygiène alimentaire</td>
+          <td>Prise de commande · Service · Gestion des plaintes clients</td>
+          <td>Politesse · Ponctualité · Travail en équipe hiérarchique</td>
+          <td>Service en salle · Aide en cuisine · Nettoyage</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ COMPÉTENCES ══ -->
+<hr class="sep" />
+<section class="section-wrap fade-in" id="competences">
+  <div class="section-header">
+    <p class="section-label">Savoir-faire technique</p>
+    <h2 class="section-title">Mes <em>Compétences</em></h2>
+  </div>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-card-title"><span class="ico">⚙️</span> Logiciels CAO / Bureautique</div>
+      <div class="skill-row"><div class="skill-label-row"><span>Pack Office</span><span>4/5</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-row"><div class="skill-label-row"><span>LibreOffice</span><span>3/5</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+      <div class="skill-row"><div class="skill-label-row"><span>SolidWorks</span><span>3/5</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+      <div class="skill-row"><div class="skill-label-row"><span>CATIA V5</span><span>2/5</span></div><div class="skill-bar"><div class="skill-fill" style="width:40%"></div></div></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-card-title"><span class="ico">🔧</span> Fabrication & Usinage</div>
+      <div class="tag-list">
+        <span class="tag">Tournage conventionnel</span><span class="tag">Tournage CN</span>
+        <span class="tag">Fraisage conventionnel</span><span class="tag">Fraisage CN</span>
+        <span class="tag">Pliage</span><span class="tag">Lecture plans techniques</span>
+        <span class="tag">Mise en œuvre machines-outils</span><span class="tag">Programme machine numérique</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-card-title"><span class="ico">📐</span> Sciences de l'ingénieur</div>
+      <div class="tag-list">
+        <span class="tag">Cinématique & dynamique</span><span class="tag">Lois de Newton</span>
+        <span class="tag">Statique du solide</span><span class="tag">Transferts thermiques</span>
+        <span class="tag">Mécanique des fluides</span><span class="tag">Électronique / Électrotechnique</span>
+        <span class="tag">C++ / Arduino</span><span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-card-title"><span class="ico">🗣️</span> Langues</div>
+      <div class="skill-row"><div class="skill-label-row"><span>Français</span><span>Natif</span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
+      <div class="skill-row"><div class="skill-label-row"><span>Espagnol</span><span>B1</span></div><div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div></div>
+      <div class="skill-row"><div class="skill-label-row"><span>Anglais</span><span>A2</span></div><div class="skill-bar"><div class="skill-fill" style="width:35%"></div></div></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-card-title"><span class="ico">📋</span> Management & Projet</div>
+      <div class="tag-list">
+        <span class="tag">Gestion de projet</span><span class="tag">Gantt & jalons</span>
+        <span class="tag">Management d'équipe</span><span class="tag">Cahier des charges</span>
+        <span class="tag">Communication professionnelle</span><span class="tag">Prise de parole publique</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-card-title"><span class="ico">🏅</span> Certifications & Sports</div>
+      <div class="tag-list">
+        <span class="tag">BNSSA — Sauveteur aquatique</span><span class="tag">PSE1</span>
+        <span class="tag">Bac STI2D — Mention Très Bien</span><span class="tag">Permis B</span>
+        <span class="tag">Triathlon 8 ans</span><span class="tag">Rugby 3 ans</span><span class="tag">Trail / Course à pied</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FRESQUE ══ -->
+<hr class="sep" />
+<section class="section-wrap fade-in" id="fresque">
+  <div class="section-header">
+    <p class="section-label">Mon parcours visuel</p>
+    <h2 class="section-title">Fresque du <em>Bachelor</em></h2>
+    <p class="section-sub">Support visuel narratif de mon parcours de 2023 à 2026. Cliquez pour agrandir.</p>
+  </div>
+
+  <div class="fresque-img-wrap" onclick="openLightbox('images/fresque.jpg')">
+    <img src="images/fresque.jpg" alt="Fresque Bachelor Malo Husson"
+      onerror="this.parentElement.innerHTML='<div class=\'fresque-img-placeholder\'>🗺️<span>Ajoutez images/fresque.jpg pour afficher la fresque</span></div>'" />
+    <div class="fresque-overlay"><span>🔍 Agrandir</span></div>
+  </div>
+
+  <div class="fresque-pdf-row">
+    <a href="pdf/fresque.pdf" download class="pdf-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+      Fresque complète (PDF)
+    </a>
+    <a href="pdf/plaquette-bachelor.pdf" download class="pdf-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+      Plaquette Bachelor (PDF)
+    </a>
+    <a href="pdf/competences.pdf" download class="pdf-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 1h7l3 3v11H3V1z"/><path d="M10 1v3h3"/></svg>
+      Fiche compétences (PDF)
+    </a>
+  </div>
+
+  <div class="fresque-timeline">
+    <div class="ft-year">
+      <h3>2023 — Bac STI2D · Mention Très Bien</h3>
+      <p>Obtention du Baccalauréat STI2D Innovation Technologique et Éco-Conception avec mention très bien. Intégration de l'ENSAM Bordeaux-Talence en Bachelor de Technologie.</p>
+      <div class="chips"><span class="chip">Bac STI2D</span><span class="chip">Mention Très Bien</span><span class="chip">ENSAM — Admission</span></div>
+    </div>
+    <div class="ft-year">
+      <h3>2024 — 1ère Année · Premières immersions industrielles</h3>
+      <p>Bases académiques (mécanique, maths, EEA, conception). Stage exécutant chez SKF (95/100 — Excellent). Lancement du projet MERI WP5000. Diplôme BNSSA + PSE1. Vice-Président BDE BAM.</p>
+      <div class="chips"><span class="chip">Stage SKF — 95/100</span><span class="chip">Projet MERI WP5000</span><span class="chip">BNSSA / PSE1</span><span class="chip">VP BDE</span></div>
+    </div>
+    <div class="ft-year">
+      <h3>2025 — 2ème Année · Montée en compétences</h3>
+      <p>Stage technicien 3 mois chez Lescuyer Villeneuve (bureau d'études, CAO, installation client). Organisation voyage d'études 2025. Chef de projet PRESO vélo & trottinette (équipe de 4).</p>
+      <div class="chips"><span class="chip">Stage Lescuyer (3 mois)</span><span class="chip">Voyage d'étude</span><span class="chip">Projet PRESO — Chef de projet</span><span class="chip">Usinage CN</span></div>
+    </div>
+    <div class="ft-year">
+      <h3>2025–2026 — 3ème Année · Professionnalisation</h3>
+      <p>Contrat de professionnalisation au CEA CESTA. Candidature à la formation ingénieur Génie Mécanique — Procédés Avancés de Fabrication, ENSAM Bordeaux-Talence.</p>
+      <div class="chips"><span class="chip">CEA CESTA</span><span class="chip">Contrat pro 1 an</span><span class="chip">CQPM</span><span class="chip">Candidature PGE GM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<hr class="sep" />
+<section class="section-wrap fade-in" id="contact">
+  <div class="section-header">
+    <p class="section-label">Intéressé ?</p>
+    <h2 class="section-title">Me <em>Contacter</em></h2>
+    <p class="section-sub">Candidature à la formation ingénieur Génie Mécanique — Procédés Avancés de Fabrication, ENSAM Bordeaux-Talence.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text"><span class="ci-label">Téléphone</span><span class="ci-value"><a href="tel:+33769326719">07 69 32 67 19</a></span></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-text"><span class="ci-label">Email</span><span class="ci-value"><a href="mailto:malo.husson-mucher@ensam.eu">malo.husson-mucher@ensam.eu</a></span></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text"><span class="ci-label">Localisation</span><span class="ci-value">Talence (33) — Bordeaux</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🎓</div>
+        <div class="ci-text"><span class="ci-label">Formation actuelle</span><span class="ci-value">ENSAM — Bachelor 3ème année</span></div>
+      </div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.3rem">
+        <a href="pdf/cv.pdf" download class="btn btn-primary btn-sm">⬇ Télécharger le CV</a>
+        <a href="pdf/lettre-motivation.pdf" download class="btn btn-outline btn-sm">⬇ Lettre de motivation</a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>🎯 Objectif de candidature</h3>
+      <p>En 3ème année de <strong>Bachelor de Technologie à l'ENSAM Bordeaux-Talence</strong>, en contrat de professionnalisation au <strong>CEA CESTA</strong>, je suis candidat à la formation ingénieur en alternance :</p>
+      <p><strong>Génie Mécanique — Procédés Avancés de Fabrication · ENSAM</strong></p>
+      <p>Mon parcours alliant rigueur technique (mécanique, CAO, usinage), expériences industrielles variées et compétences en management me prépare à relever les défis de la formation ingénieur.</p>
+      <div class="tag-list" style="margin-top:1rem">
+        <span class="tag">PGE ENSAM</span><span class="tag">Génie Mécanique</span>
+        <span class="tag">Procédés Avancés de Fabrication</span><span class="tag">Alternance</span>
+        <span class="tag">Conception mécanique</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Malo Husson-Mucher · Portfolio de recrutement · Bachelor de Technologie Arts et Métiers · ENSAM Bordeaux-Talence · 2026
+</footer>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close">×</span>
+  <img id="lightbox-img" src="" alt="Fresque agrandie" />
+</div>
+
+<script>
+  function toggleMission(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.val-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.val-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
